@@ -5,8 +5,31 @@ public class T3Model implements Serializable, IT3Model {
     private Player currentPlayer = Player.X;
     private GameType gameType;
 
+    private int xWins = 0;
+    private int oWins = 0;
+
+    public int[] winningCells = null;
+
     public T3Model() {
         init();
+    }
+
+    // I Decided to track the wins for the games,
+    // So that the players can play multiple games and see
+    // Who is winning after every game ends.
+    @Override
+    public int getXWins() {
+        return xWins;
+    }
+
+    @Override
+    public int getOWins() {
+        return oWins;
+    }
+
+    @Override
+    public int[] getWinningCells() {
+        return winningCells;
     }
 
     // Reset the board for a new game
@@ -17,6 +40,8 @@ public class T3Model implements Serializable, IT3Model {
             board[placement] = Player.NONE;
         }
         currentPlayer = Player.X;
+
+        winningCells = null;
     }
 
     @Override
@@ -45,32 +70,67 @@ public class T3Model implements Serializable, IT3Model {
     // Who won the game? Returns X, O, or null if no winner yet
     @Override
     public Player getWinner() {
-        if (getWinnerLogic(Player.X))
+        if (getWinnerLogic(Player.X)) {
             return Player.X;
-        if (getWinnerLogic(Player.O))
+        }
+        if (getWinnerLogic(Player.O)) {
             return Player.O;
+        }
         return Player.NONE;
     }
 
     private boolean getWinnerLogic(Player player) {
-        return
                 //Horizontal
-                (board[0] == player) && (board[1] == player) && (board[2] == player)
-                || (board[3] == player) && (board[4] == player) && (board[5] == player)
-                || (board[6] == player) && (board[7] == player) && (board[8] == player)
+        if ((board[0] == player) && (board[1] == player) && (board[2] == player)){
+            winningCells = new int[]{0, 1, 2};
+            return true;
+        }
+        if ((board[3] == player) && (board[4] == player) && (board[5] == player)){
+            winningCells = new int[]{3, 4, 5};
+            return true;
+        }
+        if ((board[6] == player) && (board[7] == player) && (board[8] == player)){
+            winningCells = new int[]{6, 7, 8};
+            return true;
+        }
                 //Vertical
-                || (board[0] == player) && (board[3] == player) && (board[6] == player)
-                || (board[1] == player) && (board[4] == player) && (board[7] == player)
-                || (board[2] == player) && (board[5] == player) && (board[8] == player)
+        if ((board[0] == player) && (board[3] == player) && (board[6] == player)){
+            winningCells = new int[]{0, 3, 6};
+            return true;
+        }
+        if ((board[1] == player) && (board[4] == player) && (board[7] == player)){
+            winningCells = new int[]{1, 4, 7};
+            return true;
+        }
+        if ((board[2] == player) && (board[5] == player) && (board[8] == player)){
+            winningCells = new int[]{2, 5, 8};
+            return true;
+        }
                 //Diagonal
-                || (board[0] == player) && (board[4] == player) && (board[8] == player)
-                || (board[2] == player) && (board[4] == player) && (board[6] == player);
+        if ((board[0] == player) && (board[4] == player) && (board[8] == player)){
+            winningCells = new int[]{0, 4, 8};
+            return true;
+        }
+        if ((board[2] == player) && (board[4] == player) && (board[6] == player)) {
+            winningCells = new int[]{2, 4, 6};
+            return true;
+        }
+        return false;
     }
 
     // Is the game over? (someone won OR board is full)
     @Override
     public boolean isGameOver() {
-        return isBoardFull() || getWinner() != Player.NONE;
+        if (isBoardFull() || getWinner() != Player.NONE){
+            if(getWinnerLogic(Player.O)) {
+                oWins++;
+            }
+            else if(getWinnerLogic(Player.X)) {
+                xWins++;
+            }
+            return true;
+        }
+        return false;
     }
 
     public boolean isBoardFull() {

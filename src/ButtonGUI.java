@@ -3,12 +3,7 @@ import java.awt.*;
 import java.util.Random;
 
 class ButtonGUI extends JFrame {
-    public static void main(String[] args) {
-        T3Model model = new T3Model();
-        new ButtonGUI(model);
-    }
-
-    private final IT3Model model;
+    private IT3Model model;
     private JButton[] buttons = new JButton[9];
     private JLabel statusBar = new JLabel("Status");
     private JCheckBox computerOpponentCB = new JCheckBox("Computer Opponent");
@@ -29,6 +24,7 @@ class ButtonGUI extends JFrame {
         statusBar.setText("Player " + model.getCurrentPlayer() + "'s Turn");
         statusBar.setFont(new Font("Monospaced", Font.BOLD, 25));
         this.add(statusBar, BorderLayout.SOUTH);
+
 
         this.setVisible(true);
 
@@ -51,10 +47,11 @@ class ButtonGUI extends JFrame {
                 for (JButton button : buttons) {
                     button.setText("");
                     button.setEnabled(true);
+                    button.setBackground(null);
                 }
 
                 //Reset Status Bar
-                statusBar.setText("Player " + model.getCurrentPlayer() + "'s Turn");
+                statusBar.setText("X Wins: " + model.getXWins() + "   O Wins: " + model.getOWins());
 
                 //Reset Computer Opponent Option
                 computerOpponentCB.setEnabled(true);
@@ -174,6 +171,13 @@ class ButtonGUI extends JFrame {
                         for (buttonNumber = 0; buttonNumber < buttons.length; buttonNumber++) {
                             JButton selectedButton = buttons[buttonNumber];
                             selectedButton.setEnabled(false);
+                        }
+
+                        int[] winningCells = model.getWinningCells();
+                        if (winningCells != null) {
+                            for (int cells : winningCells) {
+                                buttons[cells].setBackground(Color.GREEN);
+                            }
                         }
 
                         //Allow Computer Opponent Selection

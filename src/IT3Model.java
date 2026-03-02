@@ -9,6 +9,12 @@ public interface IT3Model {
     // Who won the game? Returns X, O, or null if no winner yet
     Player getWinner();
 
+    int getXWins();
+
+    int getOWins();
+
+    public int[] getWinningCells();
+
     // Is the game over? (someone won OR board is full)
     boolean isGameOver();
 
